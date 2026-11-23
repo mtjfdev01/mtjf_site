@@ -2,18 +2,29 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useDonation } from '../../contexts/DonationContext'
 
-// Only keep the three attribution fields we use in payload
-const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign']
+const UTM_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+]
 const REFERRAL_CODE_SESSION_KEY = 'mtj_referral_code'
 
 function pickUtmParams(search) {
   const params = new URLSearchParams(search || '')
+  const hasUtm = UTM_KEYS.some((key) => {
+    const value = params.get(key)
+    return value != null && String(value).trim() !== ''
+  })
+  if (!hasUtm) return null
+
   const utm = {}
   for (const k of UTM_KEYS) {
     const v = params.get(k)
-    if (v) utm[k] = v
+    utm[k] = v != null && String(v).trim() !== '' ? String(v).trim() : null
   }
-  return Object.keys(utm).length > 0 ? utm : null
+  return utm
 }
 
 /**

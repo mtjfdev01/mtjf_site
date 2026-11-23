@@ -223,7 +223,7 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
   const [isLoadingFailedTransaction, setIsLoadingFailedTransaction] = useState(false)
   const [isDonationPostLoading, setIsDonationPostLoading] = useState(false)
   const [donationPublicIdFromQuery, setDonationPublicIdFromQuery] = useState(null)
-  /** Set when `?donation_public_id=` retry flow loads `/donations/public/failed-transaction/:publicId` — sent as `previous_donation_id` on POST */
+  /** Set when `?donation_public_id=` retry flow loads `/donations/public/checkout/:publicId` — sent as `previous_donation_id` on POST */
   const [failedRetryDonorId, setFailedRetryDonorId] = useState(null)
   const [stripeEmbedClientSecret, setStripeEmbedClientSecret] = useState(null)
   const hasFetchedFailedTransaction = useRef(false)
@@ -304,7 +304,11 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
   // Get donation_public_id from query (retry / installment payment links)
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search)
-    const publicId = searchParams.get('donation_public_id')
+    const rawPublicId = searchParams.get('donation_public_id')
+    const publicId =
+      rawPublicId && /^[0-9a-f]{12}$/i.test(String(rawPublicId).trim())
+        ? String(rawPublicId).trim().toLowerCase()
+        : null
     if (publicId && publicId !== donationPublicIdFromQuery) {
       hasFetchedFailedTransaction.current = false
       setDonationPublicIdFromQuery(publicId)
@@ -312,6 +316,12 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
       hasFetchedFailedTransaction.current = false
       setDonationPublicIdFromQuery(null)
       setFailedRetryDonorId(null)
+      if (rawPublicId) {
+        setFormMessage({
+          type: 'error',
+          text: 'Invalid payment link. Please use the link from your reminder message.',
+        })
+      }
     }
   }, [location.search, donationPublicIdFromQuery])
 
@@ -861,128 +871,120 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
     }
   }, [isProjectDonationsFlow, firstDonationType, isQurbaniOnlyCheckout, isTestCheckoutOnly])
 
-  // Handle failed / pending payment retry — fetch by donation_public_id
+  // Payment-link / retry — load by opaque donation_public_id (never numeric id)
   useEffect(() => {
     if (!donationPublicIdFromQuery || hasFetchedFailedTransaction.current) return
 
-    const fetchFailedTransaction = async () => {
+    const fetchPublicCheckoutDonation = async () => {
       try {
         hasFetchedFailedTransaction.current = true
         setIsLoadingFailedTransaction(true)
-        
-        // First, reset donation data as requested
+
         clearDonationData()
         setFailedRetryDonorId(null)
 
-        // Fetch failed transaction data
-        const response = await axiosInstance.get(`/donations/public/failed-transaction/${donationPublicIdFromQuery}`)
+        const response = await axiosInstance.get(
+          `/donations/public/checkout/${donationPublicIdFromQuery}`,
+        )
 
         if (response.data && response.data.success) {
-          const failedTransaction = response.data?.data
-          if (!failedTransaction || typeof failedTransaction !== 'object') {
+          const checkoutDonation = response.data?.data
+          if (!checkoutDonation || typeof checkoutDonation !== 'object') {
             setFormMessage({
               type: 'error',
-              text: 'Failed to load donation information (empty response). Please try again.'
+              text: 'Failed to load donation information (empty response). Please try again.',
             })
             hasFetchedFailedTransaction.current = false
             return
           }
 
-          const donor = failedTransaction.donor && typeof failedTransaction.donor === 'object'
-            ? failedTransaction.donor
-            : {}
+          const donor =
+            checkoutDonation.donor && typeof checkoutDonation.donor === 'object'
+              ? checkoutDonation.donor
+              : {}
 
-          const donorIdRaw =
-            failedTransaction.donor_id ?? donor?.id ?? null
+          const donorIdRaw = checkoutDonation.donor_id ?? donor?.id ?? null
           const donorIdNum = donorIdRaw != null ? Number(donorIdRaw) : NaN
           setFailedRetryDonorId(Number.isFinite(donorIdNum) ? donorIdNum : null)
 
-          const dt = String(failedTransaction.donation_type || '').toLowerCase()
+          const dt = String(checkoutDonation.donation_type || '').toLowerCase()
           let categoryLabel = 'General'
           if (dt === 'zakat') categoryLabel = 'Zakat'
           else if (dt === 'sadqa' || dt === 'sadka') categoryLabel = 'Sadqa'
-          else if (dt === 'qurbani-baraye-mustehqeen' || dt === 'qurbani') categoryLabel = 'Qurbani'
-
-          // Extract donation amount from transaction
-          const donationAmount = failedTransaction.amount || 0
-
-          // FIRST: Set donation amount in context to make form visible
-          if (donationAmount > 0) {
-            const retryTemplateCode =
-              failedTransaction.template_code ?? failedTransaction.templateCode ?? null
-            const donationFormDataToSet = {
-              amount: donationAmount.toString(),
-              finalAmount: donationAmount.toString(),
-              currency: failedTransaction.currency || 'PKR',
-              category: categoryLabel,
-              projectId: failedTransaction.project_id || '',
-              donation_type: failedTransaction.donation_type || 'general',
-              ...(retryTemplateCode != null &&
-                String(retryTemplateCode).trim() !== '' && {
-                  templateCode: String(retryTemplateCode).trim()
-                })
-            }
-            setDonationFormData(donationFormDataToSet)
-            
-            // THEN: Pre-populate form with donor and transaction data after a small delay
-            // to ensure donation data is set first
-            setTimeout(() => {
-              const formDataToSet = {
-                donor_name: donor.name || '',
-                donor_email: donor.email || '',
-                donor_phone: donor.phone || '',
-                donation_type: failedTransaction.donation_type || 'general',
-                country: failedTransaction.country || donor.country || '',
-                city: failedTransaction.city || donor.city || '',
-                address: donor.address || ''
-              }
-              setFormData(prev => ({
-                ...prev,
-                ...formDataToSet
-              }))
-            }, 100)
-          } else {
-            // If no amount, still set form data
-            const formDataToSet = {
-              donor_name: donor.name || '',
-              donor_email: donor.email || '',
-              donor_phone: donor.phone || '',
-              donation_type: failedTransaction.donation_type || 'general',
-              country: failedTransaction.country || donor.country || '',
-              city: failedTransaction.city || donor.city || '',
-              address: donor.address || ''
-            }
-            setFormData(prev => ({
-              ...prev,
-              ...formDataToSet
-            }))
+          else if (dt === 'qurbani-baraye-mustehqeen' || dt === 'qurbani') {
+            categoryLabel = 'Qurbani'
           }
 
-          setFormMessage({ 
-            type: 'info', 
-            text: 'Your previous donation attempt was not completed. Please complete the payment below.' 
+          const donationAmount = Number(checkoutDonation.amount) || 0
+          const incomingFrequency = String(
+            checkoutDonation.donation_frequency || 'once',
+          ).toLowerCase()
+          const retryTemplateCode =
+            checkoutDonation.template_code ?? checkoutDonation.templateCode ?? null
+
+          setDonationFormData({
+            amount: donationAmount > 0 ? donationAmount.toString() : '',
+            finalAmount: donationAmount > 0 ? donationAmount.toString() : '',
+            currency: checkoutDonation.currency || 'PKR',
+            category: categoryLabel,
+            projectId: checkoutDonation.project_id || '',
+            projectName: checkoutDonation.project_name || '',
+            donation_type: checkoutDonation.donation_type || 'general',
+            donation_frequency: incomingFrequency,
+            campaignId: checkoutDonation.campaign_id ?? null,
+            appealId: checkoutDonation.appeal_id ?? null,
+            ...(retryTemplateCode != null &&
+              String(retryTemplateCode).trim() !== '' && {
+                templateCode: String(retryTemplateCode).trim(),
+              }),
+          })
+
+          const formDataToSet = {
+            donor_name: donor.name || '',
+            donor_email: donor.email || '',
+            donor_phone: donor.phone || '',
+            donation_type: checkoutDonation.donation_type || 'general',
+            donation_frequency: incomingFrequency || 'once',
+            recurring_consent: isRecurringDonationFrequency(incomingFrequency),
+            country: checkoutDonation.country || donor.country || '',
+            city: checkoutDonation.city || donor.city || '',
+            address: checkoutDonation.address || donor.address || '',
+            on_behalf_names: checkoutDonation.on_behalf_names || '',
+          }
+          setTimeout(() => {
+            setFormData((prev) => ({
+              ...prev,
+              ...formDataToSet,
+            }))
+          }, 100)
+
+          setFormMessage({
+            type: 'info',
+            text: 'Your previous donation attempt was not completed. Please complete the payment below.',
           })
         } else {
           setFailedRetryDonorId(null)
           setFormMessage({
             type: 'error',
-            text: 'Failed to load donation information. Please try again.'
+            text: 'Failed to load donation information. Please try again.',
           })
         }
       } catch (error) {
-        console.error('Error fetching failed transaction:', error)
+        console.error('Error fetching public checkout donation:', error)
         setFailedRetryDonorId(null)
-        setFormMessage({ 
-          type: 'error', 
-          text: error?.response?.data?.message || 'Failed to load donation information. Please try again.' 
+        setFormMessage({
+          type: 'error',
+          text:
+            error?.response?.data?.message ||
+            'Failed to load donation information. Please try again.',
         })
-        hasFetchedFailedTransaction.current = false // Reset on error so user can retry
+        hasFetchedFailedTransaction.current = false
       } finally {
         setIsLoadingFailedTransaction(false)
       }
     }
 
-    fetchFailedTransaction()
+    fetchPublicCheckoutDonation()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [donationPublicIdFromQuery])
 
@@ -1329,12 +1331,12 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
             firstDonation.projectTitle || '',
           )
         }
-      } else if (isOldDonationFormFlow) {
-        // For old donation form flow
+      } else if (isOldDonationFormFlow || isFailedTransactionFlow) {
         project_id = donationData?.projectId || ''
-        if (project_id) {
-          project_name = resolveWebsiteProjectName(project_id)
-        }
+        project_name = resolveWebsiteProjectName(
+          project_id,
+          donationData?.projectName || '',
+        )
       }
 
       const {
@@ -1504,20 +1506,27 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
         ...(appealIdForPayload && {
           appeal_id: Number(appealIdForPayload),
         }),
-        // Old single-form flow: initiative template (e.g. Qurbani cow_share) from context
-        ...(isOldDonationFormFlow &&
+        // Initiative template (e.g. Qurbani cow_share) from context or payment-link retry
+        ...((isOldDonationFormFlow || isFailedTransactionFlow) &&
           donationData?.templateCode != null &&
           String(donationData.templateCode).trim() !== '' && {
-            template_code: String(donationData.templateCode).trim()
+            template_code: String(donationData.templateCode).trim(),
           }),
-        // Include donationID if this is a retry of failed transaction
+        // Payment-link retry: opaque donation_public_id (not numeric id)
         ...(isFailedTransactionFlow && donationPublicIdFromQuery && {
-          previous_donation_id: donationPublicIdFromQuery
+          previous_donation_id: donationPublicIdFromQuery,
         }),
         ...(isFailedTransactionFlow &&
           failedRetryDonorId != null &&
           Number.isFinite(Number(failedRetryDonorId)) && {
-            donor_id: Number(failedRetryDonorId)
+            donor_id: Number(failedRetryDonorId),
+          }),
+        ...(isFailedTransactionFlow &&
+          donationData?.campaignId != null &&
+          Number.isFinite(Number(donationData.campaignId)) &&
+          Number(donationData.campaignId) > 0 &&
+          !isCampaignCheckoutFlow && {
+            campaign_id: Number(donationData.campaignId),
           }),
         // Include ref if available (agency performance tracking)
         ...(ref && {
@@ -1528,27 +1537,19 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
           const referralCode = getStoredReferralCode()
           return referralCode ? { referral_code: referralCode } : {}
         })(),
-        // UTM campaign tracking (captured from landing URL)
-        ...(utmParams && !isCampaignCheckoutFlow && {
-          ...(() => {
-            const { utm_source, utm_medium, utm_campaign } = utmParams || {}
-            // Case-insensitive so ?utm_campaign=Qurbani2026 matches (same as qurbani2026)
-            const utmCampaignNorm = utm_campaign != null ? String(utm_campaign).trim().toLowerCase() : ''
-            const hasUtmCampaign = utmCampaignNorm !== ''
-            const resolvedCampaignId = hasUtmCampaign
-              ? (utmCampaignNorm === 'qurbani2026' ? 3 : null)
-              : undefined
-            return {
-              ...(utm_source ? { utm_source } : {}),
-              ...(utm_medium ? { utm_medium } : {}),
-              // Don't override membership campaign_id with a null UTM map
-              ...(hasUtmCampaign && resolvedCampaignId != null
-                ? { campaign_id: resolvedCampaignId }
-                : hasUtmCampaign && membershipCampaignId == null
-                  ? { campaign_id: null }
-                  : {}),
-            }
-          })()
+        // Marketing attribution is independent from the linked ERP campaign_id.
+        ...(utmParams && {
+          ...Object.fromEntries(
+            [
+              'utm_source',
+              'utm_medium',
+              'utm_campaign',
+              'utm_term',
+              'utm_content',
+            ]
+              .map((key) => [key, String(utmParams[key] || '').trim()])
+              .filter(([, value]) => value),
+          ),
         }),
         // Stripe only: lowercase currency + recurring subscription object
         ...(isStripePayment && {
@@ -1684,7 +1685,7 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
     }
   }
 
-  // Failed-transaction fetch: full-screen loader only (donation context cleared until data loads)
+  // Payment-link checkout fetch: full-screen loader until public donation loads
   if (isLoadingFailedTransaction) {
     return <Loader loading />
   }
