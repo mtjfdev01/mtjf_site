@@ -301,14 +301,17 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
   const recurringPresetAmount = recurringPresetTotals?.payNow ?? null
   const isRecurringAmountPresetFlow = Boolean(recurringBaseAmount)
 
-  // Get donation_public_id from query (retry / installment payment links)
+  // Payment-link id: prefer donation_public_id; also accept legacy ?donationId=<12-hex>
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search)
-    const rawPublicId = searchParams.get('donation_public_id')
-    const publicId =
-      rawPublicId && /^[0-9a-f]{12}$/i.test(String(rawPublicId).trim())
-        ? String(rawPublicId).trim().toLowerCase()
-        : null
+    const rawPublicId =
+      searchParams.get('donation_public_id') ||
+      searchParams.get('donationId') ||
+      searchParams.get('donation_id')
+    const trimmed = rawPublicId != null ? String(rawPublicId).trim() : ''
+    const publicId = /^[0-9a-f]{12}$/i.test(trimmed)
+      ? trimmed.toLowerCase()
+      : null
     if (publicId && publicId !== donationPublicIdFromQuery) {
       hasFetchedFailedTransaction.current = false
       setDonationPublicIdFromQuery(publicId)
@@ -316,7 +319,7 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
       hasFetchedFailedTransaction.current = false
       setDonationPublicIdFromQuery(null)
       setFailedRetryDonorId(null)
-      if (rawPublicId) {
+      if (trimmed) {
         setFormMessage({
           type: 'error',
           text: 'Invalid payment link. Please use the link from your reminder message.',
@@ -876,6 +879,7 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
     if (!donationPublicIdFromQuery || hasFetchedFailedTransaction.current) return
 
     const fetchPublicCheckoutDonation = async () => {
+      let redirectingToThanks = false
       try {
         hasFetchedFailedTransaction.current = true
         setIsLoadingFailedTransaction(true)
@@ -895,6 +899,23 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
               text: 'Failed to load donation information (empty response). Please try again.',
             })
             hasFetchedFailedTransaction.current = false
+            return
+          }
+
+          const checkoutStatus = String(checkoutDonation.status || '').toLowerCase()
+          if (checkoutStatus === 'completed' || checkoutDonation.paymentCompleted) {
+            redirectingToThanks = true
+            const completedDonationId =
+              checkoutDonation.id ?? checkoutDonation.donation_id ?? ''
+            const completedAmount = Number(checkoutDonation.amount)
+            const amountQuery =
+              Number.isFinite(completedAmount) && completedAmount > 0
+                ? `&doantion_amount=${completedAmount}`
+                : ''
+            navigate(
+              `/thank-you?donationId=${completedDonationId}&status=success${amountQuery}`,
+            )
+            // Keep loader visible — do not show checkout form for completed donations
             return
           }
 
@@ -980,7 +1001,9 @@ const CheckoutForm = ({ testCheckout = false, enableJazzCash = false }) => {
         })
         hasFetchedFailedTransaction.current = false
       } finally {
-        setIsLoadingFailedTransaction(false)
+        if (!redirectingToThanks) {
+          setIsLoadingFailedTransaction(false)
+        }
       }
     }
 
