@@ -1,8 +1,8 @@
-import newsHero from '../assets/img/mediapage/latest-hero.png'
-import news1 from '../assets/img/mediapage/news.png'
-import media1 from '../assets/img/mediapage/media.png'
-import impacts1 from '../assets/img/mediapage/impacts.png'
-import downloads1 from '../assets/img/mediapage/downloads.png'
+import newsHero from '../assets/img/mediapage/latest-hero.webp'
+import news1 from '../assets/img/mediapage/news.webp'
+import media1 from '../assets/img/mediapage/media.webp'
+import impacts1 from '../assets/img/mediapage/impacts.webp'
+import downloads1 from '../assets/img/mediapage/downloads.webp'
 
 export const newsList = [
   {

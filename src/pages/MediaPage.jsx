@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react'
 import PageHeader from '../components/pageHeader/PageHeader'
-import latestHero from '../assets/img/mediapage/latest-hero.png'
+import latestHero from '../assets/img/mediapage/latest-hero.webp'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 
 const MediaGrid = lazy(() => import('../components/mediaGrid'))

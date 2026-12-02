@@ -36,8 +36,8 @@
 .projects-link {
   font-size: var(--fs-14);
   font-weight: 600;
-  color: var(--color-primary);
-  background: rgba(48, 174, 227, 0.12);
+  color: #0b6fa8;
+  background: rgba(48, 174, 227, 0.14);
   padding: var(--space-10) var(--space-16);
   border-radius: var(--radius-lg);
 }

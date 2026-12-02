@@ -320,11 +320,11 @@ function DonorDonationView({ donationId, onBack }) {
           <picture>
             <source
               media="(max-width: 720px)"
-              srcSet="/assets/donation_view_mob_hero.png"
+              srcSet="/assets/donation_view_mob_hero.webp"
             />
             <img
               className="ddvHero__img"
-              src="/assets/donation_view_desktop_hero.png"
+              src="/assets/donation_view_desktop_hero.webp"
               alt=""
               aria-hidden="true"
             />
@@ -612,7 +612,7 @@ function DonorDonationView({ donationId, onBack }) {
             </section>
 
             <section className="ddvFooterArt" aria-label="Thank you">
-              <img src="/assets/donor_footer.png" alt="" aria-hidden="true" />
+              <img src="/assets/donor_footer.webp" alt="" aria-hidden="true" />
             </section>
           </>
         )}
@@ -647,17 +647,17 @@ function normalizeStatusTone(status) {
 function stepThumbAsset(stepKey) {
   const k = String(stepKey || "").toLowerCase();
   const map = {
-    booked: "/assets/booked.png",
-    animal_purchased: "/assets/purchased.png",
-    purchased: "/assets/purchased.png",
-    tag_assigned: "/assets/tag.png",
-    animal_tag_assigned: "/assets/tag.png",
-    slaughter_completed: "/assets/slaughtered.png",
-    slaughtered: "/assets/slaughtered.png",
-    meat_distributed: "/assets/meat_distribution.png",
-    meat_distribution: "/assets/meat_distribution.png",
-    offered_prayer: "/assets/prayer.png",
-    prayer: "/assets/prayer.png",
+    booked: "/assets/booked.webp",
+    animal_purchased: "/assets/purchased.webp",
+    purchased: "/assets/purchased.webp",
+    tag_assigned: "/assets/tag.webp",
+    animal_tag_assigned: "/assets/tag.webp",
+    slaughter_completed: "/assets/slaughtered.webp",
+    slaughtered: "/assets/slaughtered.webp",
+    meat_distributed: "/assets/meat_distribution.webp",
+    meat_distribution: "/assets/meat_distribution.webp",
+    offered_prayer: "/assets/prayer.webp",
+    prayer: "/assets/prayer.webp",
   };
   return map[k] || null;
 }

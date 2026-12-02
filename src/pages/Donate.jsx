@@ -1,8 +1,8 @@
 import PageHeader from '../components/pageHeader/PageHeader'
 import DonationProjectsMenu from '../components/donation/projects_menu'
 import Footer from '../components/footer/Footer'
-import DonateImage from '../assets/img/donate/donate.png'
-import DonateLgImage from '../assets/img/donate/donate_xs.png'
+import DonateImage from '../assets/img/donate/donate.webp'
+import DonateLgImage from '../assets/img/donate/donate_xs.webp'
 
 
 const Donate = () => {

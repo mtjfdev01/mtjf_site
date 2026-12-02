@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 import PageHeader from '../components/pageHeader/PageHeader'
-import DonateImage from '../assets/img/donate/donate.png'
-import DonateLgImage from '../assets/img/donate/donate_xs.png'
+import DonateImage from '../assets/img/donate/donate.webp'
+import DonateLgImage from '../assets/img/donate/donate_xs.webp'
 import OfficeSection from '../components/contant-us/OfficeSection';
 import { nationalOffices } from '../data/contactOffices';
 const Footer = lazy(() => import('../components/footer/Footer'))

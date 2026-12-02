@@ -22,7 +22,7 @@ const Footer = () => {
               {/* First Column - Logo and Registration Details */}
               <div className="footer-column footer-social-media">
               <div className="footer-logo-wrapper flex flex-col items-start gap-12">
-                  <img src={logoImg} alt="MTJ Foundation Logo" className="footer-logo" />
+                  <img src={logoImg} alt="MTJ Foundation Logo" className="footer-logo" width="140" height="140" loading="lazy" decoding="async" />
                 </div>
                 {/* <h4 className="footer-heading h4">Follow Us</h4> */}
                 <div className="footer-social-icons">
@@ -89,7 +89,7 @@ const Footer = () => {
                     className="footer-app-link footer-app-google"
                     aria-label="Google Play"
                   >
-                    <img src={googlePlayImg} alt="Get it on Google Play" />
+                    <img src={googlePlayImg} alt="Get it on Google Play" width="170" height="50" loading="lazy" decoding="async" />
                   </a>
                   {/* <a
                     href="#"
@@ -120,9 +120,9 @@ const Footer = () => {
                     <span className='footer-label'>Corporate Unique Identification No.:</span>{' '}
                     <span className="footer-link">0329787</span>
                   </li>
-                  <div>
+                  <li>
                    <small>MTJ Foundation is a Registered NGO under section 42 of Companies Act. 2017 (As Non-Profit Company)</small>
-                  </div>
+                  </li>
                   {/* <li>
                     <span className='footer-label'>MTJ Foundation Pakistan is a tax-exempt organization under Section 2(36)(c) of the FBR Act.</span>
                   </li> */}
@@ -147,7 +147,7 @@ const Footer = () => {
               </div>
               {/* Third Column - Quick Links */}
               <div className="footer-column footer-quick-links">
-                <h4 className="footer-heading h4">Quick Links</h4>
+                <h3 className="footer-heading h4">Quick Links</h3>
                 <ul className="footer-list flex flex-col gap-12">
                 <li>
                     <Link to="/home" className="footer-link">Home</Link>
@@ -187,7 +187,7 @@ const Footer = () => {
             {/* Second  */}
             <div className="footer-row footer-locations-row">
               <Link to="/contact" className="footer-link">
-                <h4 className="footer-heading h4">Regional Offices</h4>
+                <h3 className="footer-heading h4">Regional Offices</h3>
               </Link>
               <ul className="footer-list flex flex-col gap-12">
                 <li className="footer-location-item">

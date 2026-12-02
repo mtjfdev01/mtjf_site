@@ -77,6 +77,7 @@ const Newsletter = ({ onSubmit }) => {
                 type="text"
                 name="firstName"
                 placeholder="First Name"
+                aria-label="First Name"
                 value={formData.firstName}
                 onChange={handleChange}
                 className="newsletter-input"
@@ -86,6 +87,7 @@ const Newsletter = ({ onSubmit }) => {
                 type="text"
                 name="lastName"
                 placeholder="Last Name"
+                aria-label="Last Name"
                 value={formData.lastName}
                 onChange={handleChange}
                 className="newsletter-input"
@@ -95,6 +97,7 @@ const Newsletter = ({ onSubmit }) => {
                 type="email"
                 name="email"
                 placeholder="Email Address"
+                aria-label="Email Address"
                 value={formData.email}
                 onChange={handleChange}
                 className="newsletter-input"

@@ -15,11 +15,8 @@ import { Link } from 'react-router-dom'
 const ICON_PROPS = {
   width: 60,
   height: 60,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  strokeWidth: '2',
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round'
+  loading: 'lazy',
+  decoding: 'async',
 }
 
 const FEATURE_ITEMS = [
@@ -136,7 +133,7 @@ const DonationFeatures = () => {
     <div className='donation_feature_container d-flex gap-32 items-start w-100 mt-16'>
       {/* LEFT COLUMN*/}
       <div className='left-column flex-1'>
-        <h2 className='heading-secondary d-flex items-center gap-12 mb-8'>Make A Donation</h2>
+        <p className='heading-secondary d-flex items-center gap-12 mb-8'>Make A Donation</p>
         <h2>Changing Lives through these Initiatives</h2>
         <div className="slider-nav-container mt-24">
           <button

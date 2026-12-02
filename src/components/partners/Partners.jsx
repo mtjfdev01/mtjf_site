@@ -1,10 +1,10 @@
 import './Partners.css'
-import image36 from '../../assets/img/partners/image 1636.png'
-import image37 from '../../assets/img/partners/image 1637.png'
-import image38 from '../../assets/img/partners/image 1638.png'
-import image39 from '../../assets/img/partners/image 1639.png'
-import image40 from '../../assets/img/partners/image 1640.png'
-import image41 from '../../assets/img/partners/image 1641.png'
+import image36 from '../../assets/img/partners/image 1636.webp'
+import image37 from '../../assets/img/partners/image 1637.webp'
+import image38 from '../../assets/img/partners/image 1638.webp'
+import image39 from '../../assets/img/partners/image 1639.webp'
+import image40 from '../../assets/img/partners/image 1640.webp'
+import image41 from '../../assets/img/partners/image 1641.webp'
 const Partners = () => {
   return (
     <div className='partners-wrap'>

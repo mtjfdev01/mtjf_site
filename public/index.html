@@ -9,6 +9,20 @@
       name="description"
       content="MTJ Foundation"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap"
+      media="print"
+      onload="this.onload=null;this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap"
+      />
+    </noscript>
     <!-- SEO Section -->
     <!-- <meta name="keywords" content="MTJ Foundation, MTJ, Tariq Jameel Foundation MTJ Foundation, Pakistan charity" />
     <meta name="author" content="MTJ Foundation" />
@@ -37,107 +51,91 @@
     -->
     <title>MTJ Foundation</title>
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2HV2CQDWBD"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-2HV2CQDWBD');
-</script>
-<!-- Meta Pixel Code -->
-<script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1330219438379131');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1330219438379131&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+    <!-- Deferred third-party analytics & pixels (loaded after initial render/idle to prevent main-thread blocking) -->
+    <script>
+      (function () {
+        var loaded = false;
+        function loadThirdPartyTrackers() {
+          if (loaded) return;
+          loaded = true;
 
-<!-- Google Ads tag (gtag.js) by Agenecy --> 
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11485721085"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+          // 1. Google Analytics & Google Ads (single gtag.js request, multiple configs)
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-2HV2CQDWBD');
+          window.gtag('config', 'AW-11485721085');
+          window.gtag('config', 'AW-17726011052');
+          window.gtag('config', 'AW-11251086839');
+          window.gtag('config', 'AW-18247055351');
 
-  gtag('config', 'AW-11485721085');
-</script>
-<!-- By irfan sir -->
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-M8JZKWN');</script>
-  <!-- End Google Tag Manager -->
+          var gtagScript = document.createElement('script');
+          gtagScript.async = true;
+          gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-2HV2CQDWBD';
+          document.head.appendChild(gtagScript);
 
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17726011052"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+          // 2. Google Tag Manager
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var gtmScript = document.createElement('script');
+          gtmScript.async = true;
+          gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M8JZKWN';
+          document.head.appendChild(gtmScript);
 
-  gtag('config', 'AW-17726011052');
-</script>
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "w7cfq3cvgw");
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11251086839"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+          // 3. Meta Pixel
+          if (!window.fbq) {
+            var n = window.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!window._fbq) window._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = '2.0';
+            n.queue = [];
+            var fbScript = document.createElement('script');
+            fbScript.async = true;
+            fbScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
+            document.head.appendChild(fbScript);
+          }
+          window.fbq('init', '1330219438379131');
+          window.fbq('init', '2628530690852962');
+          window.fbq('track', 'PageView');
 
-  gtag('config', 'AW-11251086839');
-</script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18247055351"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+          // 4. Microsoft Clarity
+          window.clarity = window.clarity || function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          };
+          var clarityScript = document.createElement('script');
+          clarityScript.async = true;
+          clarityScript.src = 'https://www.clarity.ms/tag/w7cfq3cvgw';
+          document.head.appendChild(clarityScript);
+        }
 
-  gtag('config', 'AW-18247055351');
-</script>
+        function scheduleTrackers() {
+          if ('requestIdleCallback' in window) {
+            window.requestIdleCallback(loadThirdPartyTrackers, { timeout: 3000 });
+          } else {
+            setTimeout(loadThirdPartyTrackers, 2000);
+          }
+        }
 
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2628530690852962');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2628530690852962&ev=PageView&noscript=1"
-/></noscript>
+        if (document.readyState === 'complete') {
+          scheduleTrackers();
+        } else {
+          window.addEventListener('load', scheduleTrackers, { once: true });
+        }
 
-<!-- End Meta Pixel Code -->
- 
+        ['pointerdown', 'keydown', 'scroll'].forEach(function (evt) {
+          window.addEventListener(evt, loadThirdPartyTrackers, { once: true, passive: true });
+        });
+      })();
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1330219438379131&ev=PageView&noscript=1" alt="" />
+      <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2628530690852962&ev=PageView&noscript=1" alt="" />
+      You need to enable JavaScript to run this app.
+    </noscript>
     <div id="root"></div>
     <!--
       This HTML file is a template.

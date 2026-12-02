@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 import PageHeader from '../components/pageHeader/PageHeader'
-import DonateImage from '../assets/img/donate/donate.png'
-import DonateLgImage from '../assets/img/donate/donate_xs.png'
+import DonateImage from '../assets/img/donate/donate.webp'
+import DonateLgImage from '../assets/img/donate/donate_xs.webp'
 const DiagnosticCenterSection = lazy(() => import('../components/diagnosticCenter/DiagnosticCenter'))
 const Footer = lazy(() => import('../components/footer/Footer'))
 

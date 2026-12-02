@@ -8,7 +8,7 @@ import apnaghar from '../assets/img/projects/icons/MTJF_Logos/apnaghar.svg'
 import disasterRelief from '../assets/img/projects/icons/MTJF_Logos/disaster_relief.svg'
 import kasb from '../assets/img/projects/icons/MTJF_Logos/kasb.svg'
 import seeds from '../assets/img/projects/icons/MTJF_Logos/seeds.svg'
-import qurbani from '../assets/img/projects/icons/qurbani.png'
+import qurbani from '../assets/img/projects/icons/qurbani.webp'
 import aaslab from '../assets/img/projects/icons/MTJF_Logos/aaslab.svg'
 import community from '../assets/img/projects/icons/MTJF_Logos/community.svg'
 

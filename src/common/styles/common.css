@@ -63,7 +63,7 @@ body.banner-visible .banner_img {
     transition: var(--transition);
     user-select: none;
     color: white;
-    background-color: var(--color-primary);
+    background-color: #0b6fa8;
     width: 50vw;
     border-radius: 30px;
     font-size: 1.2rem;
@@ -71,7 +71,7 @@ body.banner-visible .banner_img {
     text-align: center;
   }
   .cta_primary_btn:hover {
-    background-color: var(--color-primary-hover);
+    background-color: #085985;
     transition: var(--transition);
   }
 
