@@ -1,7 +1,7 @@
 // import image1 from "../../../public/assets/img/causes/Rectangle 34625787.png"
-import image1 from "../../assets/img/causes/Rectangle 34625787.png"
-import image2 from "../../assets/img/causes/Rectangle 34625788.png"
-import image3 from "../../assets/img/causes/Rectangle 34625789.png"
+import image1 from "../../assets/img/causes/Rectangle 34625787.webp"
+import image2 from "../../assets/img/causes/Rectangle 34625788.webp"
+import image3 from "../../assets/img/causes/Rectangle 34625789.webp"
 import './Causes.css'
 
 const Causes = () => {

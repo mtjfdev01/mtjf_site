@@ -1,4 +1,4 @@
-import inspirationCardImage from '../../assets/img/fundraising/inspired-card1.jpg'
+import inspirationCardImage from '../../assets/img/fundraising/inspired-card1.webp'
 import inspirationCardIcon from '../../assets/img/fundraising/inspired-card-botm.svg'
 
 

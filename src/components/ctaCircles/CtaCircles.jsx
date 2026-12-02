@@ -9,8 +9,10 @@ const CTA_ITEMS = [
     id: 'donation',
     label: 'Make Donation',
     color: '#F5C46E',
-    image: donateImg, 
+    image: donateImg,
     alt: 'Donation jar filled with coins',
+    width: 312,
+    height: 527,
     hideOnSm: false
   },
   {
@@ -19,6 +21,8 @@ const CTA_ITEMS = [
     color: null,
     image: reliefImg,
     alt: 'Elderly man receiving warm meal',
+    width: 312,
+    height: 526,
     hideOnSm: true
   },
   {
@@ -27,6 +31,8 @@ const CTA_ITEMS = [
     color: '#56C7C8',
     image: volunteerImg,
     alt: 'Hands stacked together to volunteer',
+    width: 312,
+    height: 527,
     hideOnSm: false
   }
 ]
@@ -57,6 +63,15 @@ const CtaCircles = () => {
               key={item.id}
               className={`cta-card ${item.hideOnSm ? 'd-none md:d-flex' : 'd-flex'} items-center gap-16`}
               onClick={handleClick}
+              role={isClickable ? 'button' : undefined}
+              tabIndex={isClickable ? 0 : undefined}
+              aria-label={isClickable ? item.label : undefined}
+              onKeyDown={isClickable ? (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  handleClick()
+                }
+              } : undefined}
               style={isClickable ? { cursor: 'pointer' } : undefined}
             >
               {item.label && (
@@ -74,7 +89,7 @@ const CtaCircles = () => {
                 className='cta-circle shadow-lg overflow-hidden'
                 style={isClickable ? { cursor: 'pointer' } : undefined}
               >
-                <img src={item.image} alt={item.alt} />
+                <img src={item.image} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
               </div>
             </div>
           )

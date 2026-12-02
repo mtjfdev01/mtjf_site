@@ -11,8 +11,7 @@ const STATS_DATA = [
   {
     id: 'floods',
     icon: (
-        // <img src={logo_one} alt="flood icon" /> 
-        <img src={Education} alt="Disaster Relief Icon" />
+        <img src={Education} alt="Disaster Relief Icon" width="50" height="50" loading="lazy" decoding="async" />
       ),
     statistic: '380,000+',
     description: 'Disaster Relief',
@@ -21,7 +20,7 @@ const STATS_DATA = [
   {
     id: 'health',
     icon: (
-        <img src={Medicine} alt="Health Icon" />
+        <img src={Medicine} alt="Health Icon" width="50" height="50" loading="lazy" decoding="async" />
    ),
     statistic: '950,000+',
     description: 'Medical Assistance',
@@ -30,7 +29,7 @@ const STATS_DATA = [
   {
     id: 'homes',
     icon: (
-      <img src={Food} alt="Homes Icon" />
+      <img src={Food} alt="Homes Icon" width="50" height="50" loading="lazy" decoding="async" />
     ),
     statistic: '200,000+', 
     description: 'Ration Bags Distributed',
@@ -39,7 +38,7 @@ const STATS_DATA = [
   {
     id: 'water',
     icon: (
-     <img src={Water} alt="water icon" />
+     <img src={Water} alt="water icon" width="50" height="50" loading="lazy" decoding="async" />
     ),
     statistic: '430+',
     description: 'Handpumps Installed',
@@ -48,17 +47,16 @@ const STATS_DATA = [
   {
     id: 'scholarship',
     icon: (
-      <img src={Scholarship} alt="scholarship icon" />
+      <img src={Scholarship} alt="scholarship icon" width="50" height="50" loading="lazy" decoding="async" />
     ),
     statistic: '7000+',
     description: 'Scholarships Awarded',
     iconColor: '#e02228'
   },
   {
-    id: 'floods',
+    id: 'homes-built',
     icon: (
-        // <img src={logo_one} alt="flood icon" /> 
-        <img src={Education} alt="Education Icon" />
+        <img src={Education} alt="Education Icon" width="50" height="50" loading="lazy" decoding="async" />
       ),
     statistic: '735',
     description: 'Homes Built',
@@ -68,7 +66,7 @@ const STATS_DATA = [
   {
     id: 'aid',
     icon: (
-      <img src={MarriageGift} alt="Marriage Gift Icon" />
+      <img src={MarriageGift} alt="Marriage Gift Icon" width="50" height="50" loading="lazy" decoding="async" />
   ),
     statistic: '651',
     description: 'Marriage Gifts',
@@ -77,16 +75,16 @@ const STATS_DATA = [
   {
     id: 'food',
     icon: (
-      <img src={DreamSchool} alt="Dream School Icon" /> 
+      <img src={DreamSchool} alt="Dream School Icon" width="50" height="50" loading="lazy" decoding="async" /> 
     ),
     statistic: '9',
     description: 'Dreams Schools',
     iconColor: '#f6b319'
   },
   {
-    id: 'water',
+    id: 'water-plants',
     icon: (
-     <img src={Water} alt="Water Filteration Plants Icon" />
+     <img src={Water} alt="Water Filteration Plants Icon" width="50" height="50" loading="lazy" decoding="async" />
     ),
     statistic: '12',
     description: 'Water Filteration Plants',
@@ -176,7 +174,7 @@ const Stats = () => {
   return (
     <section className="stats-section container py-64">
       <div className="stats-header text-center mb-48">
-        <h2 className="heading-secondary mb-16">Since 2019 We Have</h2>
+        <p className="heading-secondary mb-16">Since 2019 We Have</p>
         <h2>
          Brought Hope to 2.5 Million+  &nbsp;  People, with your Help
         </h2>

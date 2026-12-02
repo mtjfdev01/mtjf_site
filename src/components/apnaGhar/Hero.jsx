@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import SupportHero from '../../assets/img/apnaGhar/support-hero.jpg';
+import SupportHero from '../../assets/img/apnaGhar/support-hero.webp';
 
 import './About.css';
 import './Hero.css';

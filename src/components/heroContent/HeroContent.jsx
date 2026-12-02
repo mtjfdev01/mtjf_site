@@ -1,5 +1,5 @@
 import React from 'react'
-import molana from '../../assets/img/heroContent/Image2.png'
+import molana from '../../assets/img/heroContent/Image2.webp'
 import './heroContent.css'
 
 const HeroContent = () => {
@@ -9,7 +9,7 @@ const HeroContent = () => {
          {/* <h4>
          — <span className='text-white'>MTJ Foundation</span> —
          </h4> */}
-         <h2 className='heading-secondary clr-black'>A Legacy of Compassion</h2>
+         <p className='heading-secondary clr-black'>A Legacy of Compassion</p>
          <h1 className='clr-black main_page_heading mt-0'>
           A Future of Hope, <br/>
           MTJ Foundation <br/>
@@ -21,7 +21,7 @@ const HeroContent = () => {
         </p>
         </div>
          <div className='right_img'>
-          <img src={molana} alt=' Molana Tariq Jamil'/>
+          <img src={molana} alt='Molana Tariq Jamil' width="269" height="348" loading="lazy" decoding="async" />
         </div>
     </div>
   )

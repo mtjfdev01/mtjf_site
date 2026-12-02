@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { FcDonate } from 'react-icons/fc'
 import { useDonation } from '../../contexts/DonationContext'
-import { FALLBACK_PROJECT_CARDS } from '../donation/projects_menu/DonationProjectsMenu'
+import { FALLBACK_PROJECT_CARDS } from '../../data/fallbackProjectCards'
 import { useWebsiteDonationProjects } from '../../hooks/useWebsiteDonationProjects'
 import './DonationForm.css'
 
@@ -325,26 +325,29 @@ const DonationForm = ({
     navigate('/checkout')
   }
 
+  const idPrefix = formId || 'donation-form'
+
   return (
     <div
       id={formId}
       className={`donation-form donation-form--${layout} ${className} mt-32 mb-32`} 
     >
       <div className="donation-form-card">
-        <h3 className="donation-form-title h2">{title}</h3>
+        <h2 className="donation-form-title h2">{title}</h2>
 
         <form onSubmit={handleSubmit} className="donation-form-body">
           {errorMessage && (
-            <div className="donation-form-error">
+            <div className="donation-form-error" role="alert">
               {errorMessage}
             </div>
           )}
           {/* First Row: Frequency, Category, Project, Sub-Project */}
           <div className="donation-form-row">
             <div className="donation-form-group donation-form-frequency-group">
-              <label className="donation-form-label">Frequency</label>
+              <label htmlFor={`${idPrefix}-frequency`} className="donation-form-label">Frequency</label>
               <div className="donation-form-select">
                 <select
+                  id={`${idPrefix}-frequency`}
                   className="donation-form-input"
                   value={formData.frequency}
                   onChange={(e) =>
@@ -359,9 +362,10 @@ const DonationForm = ({
 
             {!isQurbaniMultiCurrencyProject && (
               <div className="donation-form-group donation-form-category">
-                <label className="donation-form-label">Category</label>
+                <label htmlFor={`${idPrefix}-category`} className="donation-form-label">Category</label>
                 <div className="donation-form-select">
                   <select
+                    id={`${idPrefix}-category`}
                     className="donation-form-input"
                     value={formData.category}
                     onChange={(e) =>
@@ -383,9 +387,10 @@ const DonationForm = ({
 
             {showProjectSelect && (
               <div className="donation-form-group">
-                <label className="donation-form-label">Projects</label>
+                <label htmlFor={`${idPrefix}-project`} className="donation-form-label">Projects</label>
                 <div className="donation-form-select">
                   <select
+                    id={`${idPrefix}-project`}
                     className="donation-form-input"
                     value={formData.projectId}
                     onChange={(e) => {
@@ -430,9 +435,10 @@ const DonationForm = ({
 
             {selectedProjectData?.initiatives?.length > 0 && (
               <div className="donation-form-group">
-                <label className="donation-form-label">Sub Project</label>
+                <label htmlFor={`${idPrefix}-initiative`} className="donation-form-label">Sub Project</label>
                 <div className="donation-form-select">
                   <select
+                    id={`${idPrefix}-initiative`}
                     className="donation-form-input"
                     value={formData.initiativeId}
                     onChange={(e) => handleInitiativeChange(e.target.value)}
@@ -451,9 +457,10 @@ const DonationForm = ({
           {/* Second Row: Currency, PKR Amount, Custom Amount, Donate Button */}
           <div className="donation-form-row mt-24">
             <div className="donation-form-group donation-form-currency">
-              <label className="donation-form-label">Currency</label>
+              <label htmlFor={`${idPrefix}-currency`} className="donation-form-label">Currency</label>
               <div className="donation-form-select">
                 <select
+                  id={`${idPrefix}-currency`}
                   className="donation-form-input"
                   value={formData.currency}
                   onChange={(e) =>
@@ -480,14 +487,15 @@ const DonationForm = ({
 
             {formData.initiativeId && (
               <div className="donation-form-group">
-                <label className="donation-form-label">
+                <label htmlFor={`${idPrefix}-amount`} className="donation-form-label">
                     {formData.currency} Currency
                   </label>
                   <div className="donation-form-amount-wrapper">
-                    <button type="button" onClick={handleDecrement} className="donation-form-amount-btn" disabled={!!formData.customAmount || Number(formData.amount) <= 0}>-</button>
+                    <button type="button" onClick={handleDecrement} className="donation-form-amount-btn" aria-label="Decrease quantity" disabled={!!formData.customAmount || Number(formData.amount) <= 0}>-</button>
                     {/* [CHANGED] type="text" + readOnly to display formatted value.
                         formData.amount stays a plain number string — no logic changed. */}
                     <input
+                      id={`${idPrefix}-amount`}
                       type="text"
                       readOnly
                       className="donation-form-input no-spinner"
@@ -499,7 +507,7 @@ const DonationForm = ({
                       }
                       disabled={!!formData.customAmount || Number(formData.amount) === 0}
                     />
-                    <button type="button" onClick={handleIncrement} className="donation-form-amount-btn" disabled={!!formData.customAmount}>+</button>
+                    <button type="button" onClick={handleIncrement} className="donation-form-amount-btn" aria-label="Increase quantity" disabled={!!formData.customAmount}>+</button>
                     <span
                       className="donation-form-quantity-display"
                       title="Quantity"
@@ -513,10 +521,11 @@ const DonationForm = ({
 
             {!isQurbaniMultiCurrencyProject && (
               <div className="donation-form-group">
-                <label className="donation-form-label">
+                <label htmlFor={`${idPrefix}-custom-amount`} className="donation-form-label">
                   {formData.currency} Custom Amount
                 </label>
                 <input
+                  id={`${idPrefix}-custom-amount`}
                   type="number"
                   className="donation-form-input no-spinner"
                   placeholder="Enter custom amount"
@@ -543,7 +552,7 @@ const DonationForm = ({
             )}
 
             <div className="donation-form-group">
-              <label className="donation-form-label">&nbsp;</label>
+              <span className="donation-form-label" aria-hidden="true">&nbsp;</span>
               <button type="submit" className="donation-form-submit btn--alert btn-donate-animated" style={{ width: '100%', minWidth: 'auto' }}>
                 {/* Animated background particles */}
 
@@ -555,7 +564,7 @@ const DonationForm = ({
                 
                 {/* Button content */}
                 <span className="btn-donate-content text-center">
-                  <FcDonate className="btn-donate-icon" size={20} />
+                  <FcDonate className="btn-donate-icon" size={20} aria-hidden="true" />
                   <span>Donate</span>
                 </span>
               </button>

@@ -1,5 +1,5 @@
-import step1Illustration from '../../assets/img/fundraising/step1.jpg'
-import step2Illustration from '../../assets/img/fundraising/step2.jpg'
+import step1Illustration from '../../assets/img/fundraising/step1.webp'
+import step2Illustration from '../../assets/img/fundraising/step2.webp'
 import step3Illustration from '../../assets/img/fundraising/step3.svg'
 // import './FundraisingSteps.css'
 

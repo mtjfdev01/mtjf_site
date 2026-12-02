@@ -1,12 +1,12 @@
 // CRA ES6 Imports for Assets (src/assets/...)
-import desktopMapImg from '../assets/img/apnaGhar/objectives-apna-ghar.jpeg';
+import desktopMapImg from '../assets/img/apnaGhar/objectives-apna-ghar.webp';
 // import mobileMapImg from '../assets/img/apnaGhar/mobile-image.webp';
 
 // Home Tab Floor Plan Image Imports
-import homeFloorPlanDesktopImg from '../assets/img/apnaGhar/home-tab.jpeg';
-import homeFloorPlanMobileImg from '../assets/img/apnaGhar/home-tab.jpeg';
-import mosque from '../assets/img/apnaGhar/mosque.png';
-import school from '../assets/img/apnaGhar/school.png';
+import homeFloorPlanDesktopImg from '../assets/img/apnaGhar/home-tab.webp';
+import homeFloorPlanMobileImg from '../assets/img/apnaGhar/home-tab.webp';
+import mosque from '../assets/img/apnaGhar/mosque.webp';
+import school from '../assets/img/apnaGhar/school.webp';
 
 export const subTabsData = [
   { id: 'community-map', label: 'Community Map' },

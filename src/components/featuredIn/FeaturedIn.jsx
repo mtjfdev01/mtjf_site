@@ -2,12 +2,12 @@ import React, { useMemo } from 'react';
 import './FeaturedIn.css';
 
 // Import your actual logo images here
-import logo1 from '../../assets/img/sgds/logo1.png'
-import logo3 from '../../assets/img/sgds/logo3.png'
-import logo4 from '../../assets/img/sgds/logo4.png'
-import logo6 from '../../assets/img/sgds/logo6.png'
-import logo10 from '../../assets/img/sgds/logo10.png'
-import logo14 from '../../assets/img/sgds/logo14.png'
+import logo1 from '../../assets/img/sgds/logo1.webp'
+import logo3 from '../../assets/img/sgds/logo3.webp'
+import logo4 from '../../assets/img/sgds/logo4.webp'
+import logo6 from '../../assets/img/sgds/logo6.webp'
+import logo10 from '../../assets/img/sgds/logo10.webp'
+import logo14 from '../../assets/img/sgds/logo14.webp'
 
 const featuredData = [
   {

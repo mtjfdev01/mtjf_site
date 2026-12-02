@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/img/logos/only_logo.png'
+import logo from '../assets/img/logos/only_logo.webp'
 import step1Illustration from '../assets/img/fundraising/step1.svg'
 import Footer from '../components/footer/Footer'
 import { educationFundraiserData } from '../data/educationFundraiserData'

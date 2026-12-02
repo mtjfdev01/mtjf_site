@@ -321,7 +321,7 @@ const Projects = () => {
       <Loader loading={navigating} />
       <div className="projects-header flex justify-center items-center mb-32">
         <div className="text-center">
-          <h2 className="heading-secondary">Our Projects</h2>
+          <p className="heading-secondary">Our Projects</p>
           <h2 className="mt-0">Where Your Support Meets Real Impact</h2>
           <Link to="/projects" className="projects-link">
           Learn More &gt;
@@ -363,15 +363,17 @@ const Projects = () => {
               <div className="project-image-container relative">
                 <LazyImage
                   src={project.image}
-                  alt={project.title}
+                  alt={project.title.replace(/<[^>]+>/g, ' ')}
                   className="project-image"
+                  width={360}
+                  height={220}
                   rootMargin="50px"
                 />
                 <div
                   className="project-category-tag"
                   style={{
-                    color: project.categoryColor,
-                    backgroundColor: `${project.categoryColor}20`
+                    color: '#1a1a1a',
+                    backgroundColor: `${project.categoryColor}35`
                   }}
                 >
                   {project.category}
@@ -384,8 +386,7 @@ const Projects = () => {
                 <p className="text-sm muted mb-16">
                   {project.description?.slice(0, 60)}...{' '}
                   <span 
-                    className="text-primary"
-                    style={{ textDecoration: 'underline', cursor: 'pointer' }}
+                    style={{ color: '#0b6fa8', textDecoration: 'underline', cursor: 'pointer', fontWeight: 600 }}
                   >
                     Learn More
                   </span>

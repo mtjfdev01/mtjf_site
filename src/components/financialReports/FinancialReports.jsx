@@ -1,8 +1,8 @@
 import './FinancialReports.css'
-import reportCover2324 from '../../assets/img/reports/report_1_img.png'
-import reportCover2425 from '../../assets/img/reports/report_b.png'
-import reportCover2223 from '../../assets/img/reports/report_c.png'
-import book from '../../assets/img/reports/book.png'
+import reportCover2324 from '../../assets/img/reports/report_1_img.webp'
+import reportCover2425 from '../../assets/img/reports/report_b.webp'
+import reportCover2223 from '../../assets/img/reports/report_c.webp'
+import book from '../../assets/img/reports/book.webp'
 
 /** Encode paths that may contain spaces (public PDFs). */
 const safeUrl = (path) => (path ? encodeURI(path) : '')

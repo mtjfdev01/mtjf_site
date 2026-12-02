@@ -178,6 +178,15 @@ const ProjectsTestimonial = ({
                   key={index}
                   className="projects-testimonial-card"
                   onClick={() => handleVideoClick(url)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Play testimonial video ${index + 1}`}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      handleVideoClick(url)
+                    }
+                  }}
                 >
                   <div className="projects-testimonial-image-container">
                     {thumbnailUrl ? (
@@ -185,7 +194,10 @@ const ProjectsTestimonial = ({
                         src={thumbnailUrl}
                         alt={`Testimonial video ${index + 1}`}
                         className="projects-testimonial-thumbnail"
+                        width="480"
+                        height="270"
                         loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           const img = e.currentTarget
                           if (!img.dataset.fallbackApplied) {
