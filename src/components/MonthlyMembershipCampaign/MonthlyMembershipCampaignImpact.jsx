@@ -1,5 +1,5 @@
 import { FaRegPlayCircle } from 'react-icons/fa'
-import sadaqaImage from '../../assets/img/monthlyMembershipCampaign/MTJF-sadaqa.jpg'
+import sadaqaImage from '../../assets/img/monthlyMembershipCampaign/MTJF-sadaqa.webp'
 
 const MonthlyMembershipCampaignImpact = ({ impact }) => (
   <section className="membership-section membership-impact" aria-labelledby="impact-title">

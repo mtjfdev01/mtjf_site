@@ -2,19 +2,12 @@ import React, { useMemo } from 'react';
 import './index.css'; // <-- import the global CSS
 
 // import logo20 from '../../assets/img/sgds/logo20.png'
-import logo1 from '../../assets/img/sgds/logo1.png'
-import logo3 from '../../assets/img/sgds/logo3.png'
-import logo4 from '../../assets/img/sgds/logo4.png'
-// import logo5 from '../../assets/img/sgds/logo5.png'
-import logo6 from '../../assets/img/sgds/logo6.png'
-// import logo7 from '../../assets/img/sgds/logo7.png'
-// import logo8 from '../../assets/img/sgds/logo8.png'
-// import logo9 from '../../assets/img/sgds/logo9.png'
-import logo10 from '../../assets/img/sgds/logo10.png'
-// import logo11 from '../../assets/img/sgds/logo11.png'
-// import logo12 from '../../assets/img/sgds/logo12.png'
-// import logo13 from '../../assets/img/sgds/logo13.png'
-import logo14 from '../../assets/img/sgds/logo14.png'
+import logo1 from '../../assets/img/sgds/logo1.webp'
+import logo3 from '../../assets/img/sgds/logo3.webp'
+import logo4 from '../../assets/img/sgds/logo4.webp'
+import logo6 from '../../assets/img/sgds/logo6.webp'
+import logo10 from '../../assets/img/sgds/logo10.webp'
+import logo14 from '../../assets/img/sgds/logo14.webp'
 // import logo15 from '../../assets/img/sgds/logo15.png'
 // import logo16 from '../../assets/img/sgds/logo16.png'
 
@@ -126,10 +119,10 @@ const BrandArea = ({ className = '', variant = '', speed = 70, brands, title = '
               <div className="brand-item" role="listitem" key={`brand-${i}`}>
                 {brand.link ? (
                   <a href={brand.link} target="_blank" rel="noopener noreferrer" title={brand.alt}>
-                    <img src={brand.image} alt={brand.alt} width="120" height="60" loading="lazy" />
+                    <img src={brand.image} alt={brand.alt} width="120" height="120" loading="lazy" decoding="async" />
                   </a>
                 ) : (
-                  <img src={brand.image} alt={brand.alt} width="120" height="60" loading="lazy" />
+                  <img src={brand.image} alt={brand.alt} width="120" height="120" loading="lazy" decoding="async" />
                 )}
               </div>
             ))}

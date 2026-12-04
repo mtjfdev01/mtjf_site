@@ -142,7 +142,7 @@
   font-size: var(--fs-14);
   font-weight: 400;
   appearance: none;
-  background-image: url('../../assets/img/career/arrow.png');
+  background-image: url('../../assets/img/career/arrow.webp');
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 12px 8px;

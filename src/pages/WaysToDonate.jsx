@@ -2,8 +2,8 @@ import { lazy, Suspense } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver'
 import PageHeader from '../components/pageHeader/PageHeader'
-import DonateImage from '../assets/img/donate/donate.png'
-import DonateLgImage from '../assets/img/donate/donate_xs.png'
+import DonateImage from '../assets/img/donate/donate.webp'
+import DonateLgImage from '../assets/img/donate/donate_xs.webp'
 const WaysToDonateSection = lazy(() => import('../components/waysToDonate/WaysToDonateSection'))
 const OtherWaysToDonate = lazy(() => import('../components/waysToDonate/OtherWaysToDonate'))
 const Footer = lazy(() => import('../components/footer/Footer'))

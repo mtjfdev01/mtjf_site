@@ -89,6 +89,8 @@ const LazyImage = ({
       ref={imgRef}
       src={imageSrc}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       className={`${className} ${isLoaded ? 'lazy-image-loaded' : 'lazy-image-loading'}`}
       style={{
         ...style,

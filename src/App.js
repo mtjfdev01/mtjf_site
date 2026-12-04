@@ -4,26 +4,19 @@ import { CartProvider } from './contexts/CartContext';
 import { DonationProvider } from './contexts/DonationContext';
 import Navbar from './components/navbar';
 import './App.css';
+import './components/waysToDonate/AnimatedButton.css';
 import StickyBar from "./components/stickybar";
-import Donate from "./pages/Donate";
-import AnimatedButton from './components/waysToDonate/AnimatedButton';
-import { Winter } from "./pages/Winter";
-import StickyQuickDonationForm from "./components/donation/StickyQuickDonationForm";
-import PromoPopup from './components/promoPopup';
-import PublicNoticePopup from './components/publicNoticePopup';
-import ChatbotWidget from './components/chatbot/ChatbotWidget';
-import ramzanZakatWebPopup from './assets/img/zakat/ramzan_zakat_web_popup.webp';
-import ramzanZakatMobPopup from './assets/img/zakat/ramzan_zakat_mob_popup.webp';
-import augustPopup from './assets/img/hero/august_popup.webp';
-import GlobeSection from "./components/globe/GlobeSection";
-import CampaignTracker from './components/analytics/CampaignTracker'
+import Home from "./pages/Home";
+import CampaignTracker from './components/analytics/CampaignTracker';
 
-
-// Lazy-loaded pages
-const Home = lazy(() => import("./pages/Home"));
+// Lazy-loaded pages & non-critical overlays
+const StickyQuickDonationForm = lazy(() => import("./components/donation/StickyQuickDonationForm"));
+const ChatbotWidget = lazy(() => import('./components/chatbot/ChatbotWidget'));
+const GlobeSection = lazy(() => import("./components/globe/GlobeSection"));
+const Donate = lazy(() => import("./pages/Donate"));
+const Winter = lazy(() => import("./pages/Winter").then((m) => ({ default: m.Winter })));
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
-const ProjectsReplica = lazy(() => import("./pages/ProjectsReplica"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const Publications = lazy(() => import("./pages/Publications"));
 const GetInvolved = lazy(() => import("./pages/GetInvolved"));
@@ -33,7 +26,6 @@ const JobDetail = lazy(() => import("./pages/JobDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
 const BlogsPage = lazy(() => import("./pages/Blogs"));
 const BlogsDetails = lazy(() => import("./pages/BlogsDetails"));
-const BlogsDetailsV2 = lazy(() => import("./pages/BlogsDetailsV2"));
 const VolunteerRegistration = lazy(() => import("./pages/VolunteerRegistration"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const CampaignPledges = lazy(() => import("./pages/CampaignPledges"));
@@ -65,20 +57,12 @@ const MembershipCampaign = lazy(() => import("./pages/MembershipCampaign"));
 const MonthlyMembershipCampaign = lazy(() => import("./pages/MonthlyMembershipCampaign"));
 const ComplaintPortal = lazy(() => import("./pages/ComplaintPortal"));
 
-
-
-// const QuickBlogs = lazy(() => import("./components/quickblogs"));
-
- 
-
 // Component to handle scroll to top on route change
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    // or smooth:
-    // window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   }, [pathname]);
 
   return null;
@@ -91,7 +75,11 @@ function ChatbotGate() {
     return null;
   }
 
-  return <ChatbotWidget />;
+  return (
+    <Suspense fallback={null}>
+      <ChatbotWidget />
+    </Suspense>
+  );
 }
 
 function CampaignShell() {
@@ -101,11 +89,13 @@ function CampaignShell() {
   if (isEducationFundraiser) return null;
 
   return (
-    <>
+    <header>
       <StickyBar />
       <Navbar />
-      <StickyQuickDonationForm />
-    </>
+      <Suspense fallback={null}>
+        <StickyQuickDonationForm />
+      </Suspense>
+    </header>
   );
 }
 

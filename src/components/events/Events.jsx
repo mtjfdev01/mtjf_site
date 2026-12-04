@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import './Events.css'
-import event1 from '../../assets/img/causes/Rectangle 34625787.png'
-import event2 from '../../assets/img/causes/Rectangle 34625788.png'
-import event3 from '../../assets/img/causes/Rectangle 34625789.png'
+import event1 from '../../assets/img/causes/Rectangle 34625787.webp'
+import event2 from '../../assets/img/causes/Rectangle 34625788.webp'
+import event3 from '../../assets/img/causes/Rectangle 34625789.webp'
 import featuredImg from '../../assets/img/causes/marriage_gift.webp' 
 
 const EVENTS_DATA = [

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useDonation } from '../../contexts/DonationContext'
 import { useWebsiteDonationProjects } from '../../hooks/useWebsiteDonationProjects'
-import { FALLBACK_PROJECT_CARDS } from './projects_menu/DonationProjectsMenu'
+import { FALLBACK_PROJECT_CARDS } from '../../data/fallbackProjectCards'
 import './StickyQuickDonationForm.css'
 
 /** Default selected project in sticky form — must exist in catalog */
@@ -269,6 +269,7 @@ const StickyQuickDonationForm = () => {
                   className="sticky-amount-btn" 
                   onClick={handleDecrement}
                   disabled={localQuantity <= 1 || customInput.trim() !== ''}
+                  aria-label="Decrease donation quantity"
                 >
                   -
                 </button>
@@ -302,6 +303,7 @@ const StickyQuickDonationForm = () => {
                   className="sticky-amount-btn" 
                   onClick={handleIncrement}
                   disabled={customInput.trim() !== ''}
+                  aria-label="Increase donation quantity"
                 >
                   +
                 </button>

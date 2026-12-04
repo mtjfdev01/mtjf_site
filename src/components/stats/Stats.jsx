@@ -27,7 +27,16 @@ const INITIAL_VISIBLE_COUNT = 12
 const STATS_DATA = [
   {
     id: 'disaster-rehab',
-    icon: <img src={Education} alt="Disaster Rehabilitation Relief" />,
+    icon: (
+      <img
+        src={Education}
+        alt="Disaster Rehabilitation Relief"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '1,653,643',
     description: 'Disaster Rehabilitation Relief',
     iconColor: '#f6b319',
@@ -41,28 +50,64 @@ const STATS_DATA = [
   },
   {
     id: 'health',
-    icon: <img src={Medicine} alt="Health" />,
+    icon: (
+      <img
+        src={Medicine}
+        alt="Health"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '455,808',
     description: 'Health',
     iconColor: '#e02228',
   },
   {
     id: 'rations',
-    icon: <img src={Food} alt="Ration Bags Distributed" />,
+    icon: (
+      <img
+        src={Food}
+        alt="Ration Bags Distributed"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '171,480',
     description: 'Ration Bags Distributed',
     iconColor: '#53af47',
   },
   {
     id: 'seed-of-change',
-    icon: <img src={Tree} alt="Seed of Change" />,
+    icon: (
+      <img
+        src={Tree}
+        alt="Seed of Change"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '169,686',
     description: 'Seed of Change',
     iconColor: '#53af47',
   },
   {
     id: 'water-wfp',
-    icon: <img src={Water} alt="Water Filtration Plants" />,
+    icon: (
+      <img
+        src={Water}
+        alt="Water Filtration Plants"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '75,000',
     description: 'Water Filtration Plants',
     iconColor: '#2cade3',
@@ -76,35 +121,80 @@ const STATS_DATA = [
   },
   {
     id: 'scholarship',
-    icon: <img src={Scholarship} alt="Education Scholarship Program" />,
+    icon: (
+      <img
+        src={Scholarship}
+        alt="Education Scholarship Program"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '46,680',
     description: 'Education Scholarship Program',
     iconColor: '#e02228',
   },
   {
     id: 'financial-assistance',
-    icon: <img src={AidPackages} alt="Financial Assistance Program" />,
+    icon: (
+      <img
+        src={AidPackages}
+        alt="Financial Assistance Program"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '29,172',
     description: 'Financial Assistance Program',
     iconColor: '#2cade3',
   },
   {
     id: 'dream-schools',
-    icon: <img src={DreamSchool} alt="Education Dream Schools" />,
+    icon: (
+      <img
+        src={DreamSchool}
+        alt="Education Dream Schools"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '3,372',
     description: 'Education Dream Schools',
     iconColor: '#f6b319',
   },
   {
     id: 'marriage-gift',
-    icon: <img src={MarriageGift} alt="Marriage Gift Program" />,
+    icon: (
+      <img
+        src={MarriageGift}
+        alt="Marriage Gift Program"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '3,240',
     description: 'Marriage Gift Program',
     iconColor: '#e02228',
   },
   {
     id: 'hand-pump',
-    icon: <img src={Water} alt="Hand Pump Program" />,
+    icon: (
+      <img
+        src={Water}
+        alt="Hand Pump Program"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '2,730',
     description: 'Hand Pump Program',
     iconColor: '#53af47',
@@ -125,7 +215,16 @@ const STATS_DATA = [
   },
   {
     id: 'maskan',
-    icon: <img src={Home} alt="MASKAN Program" />,
+    icon: (
+      <img
+        src={Home}
+        alt="MASKAN Program"
+        width="50"
+        height="50"
+        loading="lazy"
+        decoding="async"
+      />
+    ),
     statistic: '630',
     description: 'MASKAN Program',
     iconColor: '#e02228',
@@ -239,7 +338,7 @@ const Stats = () => {
   return (
     <section className="stats-section container py-64">
       <div className="stats-header text-center mb-48">
-        <h2 className="heading-secondary mb-16">Since 2019 We Have</h2>
+        <p className="heading-secondary mb-16">Since 2019 We Have</p>
         <h2>
           Brought Hope to 3.7 Million+ &nbsp; People, with your Help
         </h2>

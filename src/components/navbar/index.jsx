@@ -7,7 +7,7 @@ import Hamburger from '../hamburgermenu/Hamburger'
 import Mobilenavbar from '../mobilenavbar/Mobilenavbar'
 import MobileNavBrand from '../mobilenavbar/MobileNavBrand'
 import Loader from '../Loader/Loader'
-import logo from '../../assets/img/logos/only_logo.png'
+import logo from '../../assets/img/logos/only_logo.webp'
 // import ZakatCountdownBanner from './ZakatCountdownBanner'
 // import MobileZakatCountdownBanner from '../mobilenavbar/MobileZakatCountdownBanner'
 
@@ -140,14 +140,14 @@ const Navbar = () => {
             {/* logo section */}
             <div className='flex items-center logo_section'>
                 <div className='logo'>
-                  <Link to="/home" onClick={() => startNavigation('/home')}>
-                    <img src={logo} alt='logo' />
+                  <Link to="/home" onClick={() => startNavigation('/home')} aria-label="MTJ Foundation Home">
+                    <img src={logo} alt='MTJ Foundation Logo' width="48" height="48" decoding="async" />
                   </Link>
                 </div>
                 <MobileNavBrand onNavigationStart={startNavigation} />
             </div>
             {/* menu section - desktop only */}
-            <div className='d-none md:d-block' style={{fontSize:'1vw'}}>
+            <nav className='d-none md:d-block' aria-label="Main Navigation" style={{fontSize:'1vw'}}>
               <ul className={`hvr flex gap-24 ${isLightTheme ? 'text-white' : 'text-dark'}`}>
                  {navItems.map((item) => (
                 <li key={item.name} className={`nav-item ${item.submenu ? 'nav-item-has-sub' : ''}`}>
@@ -182,7 +182,7 @@ const Navbar = () => {
                 </li>
               ))}
               </ul>
-            </div>
+            </nav>
 
             {/* button section - desktop */}
             {!hideNavActionButtons && (

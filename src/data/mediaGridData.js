@@ -1,9 +1,9 @@
 import hero from '../assets/img/blogs/hero_blogs.webp'
-import news from '../assets/img/mediapage/news.png'
-import media from '../assets/img/mediapage/media.png'
-import impact from '../assets/img/mediapage/impacts.png'
-import download from '../assets/img/mediapage/downloads.png'
-import video from '../assets/img/mediapage/video.png'
+import news from '../assets/img/mediapage/news.webp'
+import media from '../assets/img/mediapage/media.webp'
+import impact from '../assets/img/mediapage/impacts.webp'
+import download from '../assets/img/mediapage/downloads.webp'
+import video from '../assets/img/mediapage/video.webp'
 
 const mediaCards = [
   {

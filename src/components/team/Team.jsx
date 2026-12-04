@@ -3,11 +3,10 @@ import '../../common/styles/base.css'
 import '../../common/styles/common.css'
 import './Team.css'
 
-import memberCEO from '../../assets/img/team/IhtishamUllahQureshi.png'
-import memberCFO from '../../assets/img/team/MuhammadRashidIqbal.png'
-import memberFundraising from '../../assets/img/team/MairajKhalid.png'
-import memberHR from '../../assets/img/team/MuhammadFarukh.png'
-import memberMeal from '../../assets/img/team/IkramSeher.png'
+import memberCEO from '../../assets/img/team/IhtishamUllahQureshi.webp'
+import memberCFO from '../../assets/img/team/MuhammadRashidIqbal.webp'
+import memberHR from '../../assets/img/team/MuhammadFarukh.webp'
+
 
 const teamMembers = [
    {
@@ -26,13 +25,6 @@ const teamMembers = [
     accent: 'sunset',
     rounded: true,
   },
-  // {
-  //   id: 'Fundraising',
-  //   name: 'Mairaj Khalid',
-  //   role: 'Country Head-CRD ',
-  //   image: memberFundraising,
-  //   accent: 'aqua',
-  // },
 
   {
     id: 'hr',
@@ -41,13 +33,24 @@ const teamMembers = [
     image: memberHR,
     accent: 'amber',
   },
-  {
-    id: 'Director of Programs',
-    name: 'Muhammad Ikram',
-    role: 'MEAL Manager',
-    image: memberMeal,
-    accent: 'amber',
+    {
+    id: 'ceo',
+    name: 'Ihtisham Ullah Qureshi',
+    role: 'Chief Executive Officer',
+    image: memberCEO,
+    accent: 'emerald',
+    rounded: true,
   },
+   {
+    id: 'cfo',
+    name: 'Muhammad Rashid Iqbal',
+    role: 'Chief Financial Officer',
+    image: memberCFO,
+    accent: 'sunset',
+    rounded: true,
+  },
+  
+
 ]
 
 const Team = () => {

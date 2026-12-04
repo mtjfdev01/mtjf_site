@@ -400,16 +400,16 @@
     transition: var(--transition);
     user-select: none;
     color: white;
-    background-color: var(--color-primary);
+    background-color: #0b6fa8;
   } 
   .btn:hover {
     /* apply opacity on hover */
-    background-color: var(--color-primary-hover);
+    background-color: #085985;
     transition: var(--transition);
   }
   .btn:disabled { opacity: .6; cursor: not-allowed; }
   
-  .btn--primary { background: var(--color-primary); color: #fff; }
+  .btn--primary { background: #0b6fa8; color: #fff; }
   .btn--primary:hover { filter: brightness(1.05); }
   
   .btn--secondary { background: var(--color-secondary); color: #fff; }
@@ -417,8 +417,8 @@
   
   .btn--outline {
     background: transparent;
-    color: var(--color-primary);
-    border-color: var(--color-primary);
+    color: #0b6fa8;
+    border-color: #0b6fa8;
   }
   .btn--outline:hover { background: rgba(10,26,79,.06); }
   
@@ -553,7 +553,7 @@
   
   /* Links with underline on hover */
   .link {
-    color: var(--color-primary);
+    color: #0b6fa8;
     position: relative;
   }
   .link::after{
