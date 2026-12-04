@@ -391,7 +391,7 @@ const Projects = () => {
                     Learn More
                   </span>
                 </p>
-                <div className="project-progress-bar-container">
+                {/* <div className="project-progress-bar-container">
                   <div
                     className="project-progress-bar"
                     style={{
@@ -399,12 +399,12 @@ const Projects = () => {
                       backgroundColor: project.progressColor
                     }}
                   />
-                </div>
+                </div> */}
 
-                <div className="project-goal-info">
+                {/* <div className="project-goal-info">
                   Goal : {formatCurrency(project.goal)} - Achieved :{' '}
                   {formatCurrency(project.Achieved)}
-                </div>
+                </div> */}
 
                 <div className="project-actions">
                   <button
